@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BTS 歌曲中文翻譯總覽 (BTS Lyrics Index)</title>
     <style>
-        /* 基礎設定與阿米紫主題色 */
         :root {
             --bts-purple: #7b1fa2;
             --bts-light-purple: #f3e8ff;
@@ -21,7 +20,7 @@
             line-height: 1.6;
             padding: 20px;
             margin: 0;
-            scroll-behavior: smooth; /* 平滑滾動效果 */
+            scroll-behavior: smooth;
         }
 
         .container {
@@ -41,7 +40,6 @@
             margin-bottom: 30px;
         }
 
-        /* 索引選單樣式 */
         .index-menu {
             background: var(--bts-light-purple);
             padding: 25px;
@@ -82,7 +80,6 @@
             transform: translateY(-2px);
         }
 
-        /* 歌曲區塊樣式 */
         .song-section {
             margin-top: 50px;
             padding-top: 30px;
@@ -106,14 +103,81 @@
             margin-bottom: 20px;
         }
 
-        .lyrics-placeholder {
-            white-space: pre-line;
-            font-size: 1rem;
-            color: #444;
+        /* 互動歌詞區 */
+        .lyrics-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            padding: 7px 18px;
+            border: 2px solid var(--bts-purple);
+            border-radius: 20px;
+            background: white;
+            color: var(--bts-purple);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active, .toggle-btn:hover {
+            background: var(--bts-purple);
+            color: white;
+        }
+
+        .lyrics-interactive {
             background: #fdfbfd;
-            padding: 20px;
-            border-radius: 8px;
             border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px 24px;
+        }
+
+        .lyric-section-label {
+            color: var(--bts-purple);
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin: 18px 0 6px;
+            opacity: 0.7;
+        }
+
+        .lyric-line {
+            display: flex;
+            flex-direction: column;
+            margin: 3px 0;
+            padding: 4px 6px;
+            border-radius: 4px;
+            transition: background 0.15s;
+        }
+
+        .lyric-line:hover {
+            background: var(--bts-light-purple);
+        }
+
+        .lyric-original {
+            font-size: 1rem;
+            color: #222;
+        }
+
+        .lyric-translation {
+            font-size: 0.9rem;
+            color: var(--bts-purple);
+            margin-top: 1px;
+            transition: opacity 0.2s, max-height 0.2s;
+            max-height: 40px;
+            overflow: hidden;
+        }
+
+        .lyric-translation.hidden {
+            opacity: 0;
+            max-height: 0;
+        }
+
+        .lyric-spacer {
+            height: 10px;
         }
 
         .back-to-top {
@@ -131,6 +195,17 @@
 
         .back-to-top:hover {
             background-color: #e2cbf5;
+        }
+
+        /* 佔位歌詞（尚未有完整翻譯） */
+        .lyrics-placeholder {
+            white-space: pre-line;
+            font-size: 1rem;
+            color: #444;
+            background: #fdfbfd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
         }
     </style>
 </head>
@@ -151,98 +226,179 @@
         </ul>
     </div>
 
+    <!-- ===== BUTTER ===== -->
     <div id="butter" class="song-section">
         <h3>🧈 Butter</h3>
         <div class="description">
-            BTS 防彈少年團隊史第二支英文單曲。這首歌走的是復古的迪斯可流行舞曲風（Disco-pop），節奏輕快、歌詞充滿了調情與自信的魅力，就像奶油一樣融化你的心。
+            BTS 防彈少年團隊史第二支英文單曲。走的是復古迪斯可流行舞曲風（Disco-pop），節奏輕快、歌詞充滿調情與自信的魅力，就像奶油一樣融化你的心。
         </div>
-        <div class="lyrics-placeholder">
-            [Intro: Jungkook, V]
-            Smooth like butter, like a criminal undercover
-            順滑得就像奶油，如同暗中行動的罪犯...
+        <div class="lyrics-controls">
+            <button class="toggle-btn active" onclick="toggleTranslation('butter-lyrics', this)">💜 隱藏中文翻譯</button>
+        </div>
+        <div class="lyrics-interactive" id="butter-lyrics">
+            <div class="lyric-section-label">[Intro: Jungkook, V]</div>
+            <div class="lyric-line"><span class="lyric-original">Smooth like butter, like a criminal undercover</span><span class="lyric-translation">順滑如奶油，像潛伏的罪犯</span></div>
+            <div class="lyric-line"><span class="lyric-original">Gon' pop like trouble breaking into your heart like that</span><span class="lyric-translation">將要爆發如麻煩，就這樣闖進你的心</span></div>
+            <div class="lyric-line"><span class="lyric-original">Cool shade stunner, yeah, I owe it all to my mother</span><span class="lyric-translation">酷帥的迷人者，是啊，這一切都要感謝我媽媽</span></div>
+            <div class="lyric-line"><span class="lyric-original">A hot sauce drip, ain't gon' drip no further</span><span class="lyric-translation">那辣醬般的魅力，不會再繼續滴落了</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Pre-Chorus: Jin, RM, Jungkook]</div>
+            <div class="lyric-line"><span class="lyric-original">Richer, hotter, smooth</span><span class="lyric-translation">更豐富、更火辣、更順滑</span></div>
+            <div class="lyric-line"><span class="lyric-original">We keep rockin', we keep rollin'</span><span class="lyric-translation">我們持續搖滾，持續滾動</span></div>
+            <div class="lyric-line"><span class="lyric-original">Yeah, already all eyes on us</span><span class="lyric-translation">是啊，所有目光早已落在我們身上</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Chorus: Jungkook]</div>
+            <div class="lyric-line"><span class="lyric-original">We're gonna bring the fire, like butter, like butter</span><span class="lyric-translation">我們將帶來熊熊烈火，如同奶油，如同奶油</span></div>
+            <div class="lyric-line"><span class="lyric-original">We're gonna bring the fire, so move</span><span class="lyric-translation">我們將帶來烈火，所以動起來</span></div>
+            <div class="lyric-line"><span class="lyric-original">Smooth like butter, pull you in like no other</span><span class="lyric-translation">順滑如奶油，以無可匹敵的方式將你吸引</span></div>
+            <div class="lyric-line"><span class="lyric-original">Don't need no Usher to remind me you got it bad</span><span class="lyric-translation">不需要 Usher 來提醒我，你已深深著迷</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Verse 1: j-hope, RM]</div>
+            <div class="lyric-line"><span class="lyric-original">Lyin' on the sofa all Saturday</span><span class="lyric-translation">整個週六躺在沙發上</span></div>
+            <div class="lyric-line"><span class="lyric-original">You got me feelin' like I'm a celebrity</span><span class="lyric-translation">你讓我感覺自己就像個名人</span></div>
+            <div class="lyric-line"><span class="lyric-original">Take me to the sky, yeah, don't take it slow</span><span class="lyric-translation">帶我飛向天際，是啊，不要放慢腳步</span></div>
+            <div class="lyric-line"><span class="lyric-original">Gonna get hot, 'cause we gonna put it on the fire</span><span class="lyric-translation">將會燃燒起來，因為我們要把它放在火上</span></div>
+            <div class="lyric-line"><span class="lyric-original">Call me baby, call me baby</span><span class="lyric-translation">叫我寶貝，叫我寶貝</span></div>
+            <div class="lyric-line"><span class="lyric-original">From the dawn to the sunrise</span><span class="lyric-translation">從黎明到日出</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Pre-Chorus: Jimin, V, Jungkook, Jin]</div>
+            <div class="lyric-line"><span class="lyric-original">Richer, hotter, smooth</span><span class="lyric-translation">更豐富、更火辣、更順滑</span></div>
+            <div class="lyric-line"><span class="lyric-original">We keep rockin', we keep rollin'</span><span class="lyric-translation">我們持續搖滾，持續滾動</span></div>
+            <div class="lyric-line"><span class="lyric-original">Yeah, already all eyes on us</span><span class="lyric-translation">是啊，所有目光早已落在我們身上</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Chorus: Jungkook]</div>
+            <div class="lyric-line"><span class="lyric-original">We're gonna bring the fire, like butter, like butter</span><span class="lyric-translation">我們將帶來熊熊烈火，如同奶油，如同奶油</span></div>
+            <div class="lyric-line"><span class="lyric-original">We're gonna bring the fire, so move</span><span class="lyric-translation">我們將帶來烈火，所以動起來</span></div>
+            <div class="lyric-line"><span class="lyric-original">Smooth like butter, pull you in like no other</span><span class="lyric-translation">順滑如奶油，以無可匹敵的方式將你吸引</span></div>
+            <div class="lyric-line"><span class="lyric-original">Don't need no Usher to remind me you got it bad</span><span class="lyric-translation">不需要 Usher 來提醒我，你已深深著迷</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Post-Chorus: All]</div>
+            <div class="lyric-line"><span class="lyric-original">Side step, right, left, to my beat</span><span class="lyric-translation">側步，右，左，跟著我的節拍</span></div>
+            <div class="lyric-line"><span class="lyric-original">High like the moon, rock with me, baby</span><span class="lyric-translation">高如月亮，跟我一起搖擺，寶貝</span></div>
+            <div class="lyric-line"><span class="lyric-original">Know that I got that heat</span><span class="lyric-translation">你知道我擁有那份熱度</span></div>
+            <div class="lyric-line"><span class="lyric-original">Let me show you 'cause talk is cheap</span><span class="lyric-translation">讓我來展示，因為空話不值錢</span></div>
+            <div class="lyric-line"><span class="lyric-original">Side step, right, left, to my beat</span><span class="lyric-translation">側步，右，左，跟著我的節拍</span></div>
+            <div class="lyric-line"><span class="lyric-original">Get it, let it roll</span><span class="lyric-translation">抓住它，讓它滾動起來</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Bridge: Suga, j-hope]</div>
+            <div class="lyric-line"><span class="lyric-original">Don't stop, when we do pull up</span><span class="lyric-translation">不要停，當我們趕到的時候</span></div>
+            <div class="lyric-line"><span class="lyric-original">Icy road, still gon' speed up</span><span class="lyric-translation">冰冷的路，依然要加速</span></div>
+            <div class="lyric-line"><span class="lyric-original">All you wanna do is pull up</span><span class="lyric-translation">你所想要的就是靠近</span></div>
+            <div class="lyric-line"><span class="lyric-original">Slow jam on the radio</span><span class="lyric-translation">收音機裡緩慢的爵士樂</span></div>
+            <div class="lyric-line"><span class="lyric-original">Don't stop and we won't stop</span><span class="lyric-translation">不要停，我們也不會停</span></div>
+            <div class="lyric-line"><span class="lyric-original">All night, can't stop</span><span class="lyric-translation">整夜，無法停下</span></div>
+            <div class="lyric-line"><span class="lyric-original">'Cause we keep, keep on</span><span class="lyric-translation">因為我們持續、持續前進</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Chorus: Jungkook]</div>
+            <div class="lyric-line"><span class="lyric-original">We're gonna bring the fire, like butter, like butter</span><span class="lyric-translation">我們將帶來熊熊烈火，如同奶油，如同奶油</span></div>
+            <div class="lyric-line"><span class="lyric-original">We're gonna bring the fire, so move</span><span class="lyric-translation">我們將帶來烈火，所以動起來</span></div>
+            <div class="lyric-line"><span class="lyric-original">Smooth like butter, pull you in like no other</span><span class="lyric-translation">順滑如奶油，以無可匹敵的方式將你吸引</span></div>
+            <div class="lyric-line"><span class="lyric-original">Don't need no Usher to remind me you got it bad</span><span class="lyric-translation">不需要 Usher 來提醒我，你已深深著迷</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Outro: Jungkook, Jin, RM, V, Jimin, j-hope]</div>
+            <div class="lyric-line"><span class="lyric-original">Side step, right, left, to my beat</span><span class="lyric-translation">側步，右，左，跟著我的節拍</span></div>
+            <div class="lyric-line"><span class="lyric-original">High like the moon, rock with me, baby</span><span class="lyric-translation">高如月亮，跟我一起搖擺，寶貝</span></div>
+            <div class="lyric-line"><span class="lyric-original">Know that I got that heat</span><span class="lyric-translation">你知道我擁有那份熱度</span></div>
+            <div class="lyric-line"><span class="lyric-original">Let me show you 'cause talk is cheap</span><span class="lyric-translation">讓我來展示，因為空話不值錢</span></div>
+            <div class="lyric-line"><span class="lyric-original">Side step, right, left, to my beat</span><span class="lyric-translation">側步，右，左，跟著我的節拍</span></div>
+            <div class="lyric-line"><span class="lyric-original">Get it, let it roll</span><span class="lyric-translation">抓住它，讓它滾動起來</span></div>
         </div>
         <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
     </div>
 
+    <!-- ===== DYNAMITE ===== -->
     <div id="dynamite" class="song-section">
         <h3>🧨 Dynamite</h3>
         <div class="description">
             BTS 的第一支全英文單曲、也是在全球掀起復古迪斯可狂潮的神曲。這首歌輕快、充滿正能量，旨在為當時處於疫情低潮的世界帶來活力與希望。
         </div>
         <div class="lyrics-placeholder">
-            [Intro: Jungkook]
-            'Cause I, I, I'm in the stars tonight
-            因為今晚的我，正徜徉在星空之中...
+[Intro: Jungkook]
+'Cause I, I, I'm in the stars tonight
+因為今晚的我，正徜徉在星空之中
+So watch me bring the fire and set the night alight
+看著我燃起火焰，點亮這個夜晚
         </div>
         <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
     </div>
 
+    <!-- ===== JUST ONE DAY ===== -->
     <div id="just-one-day" class="song-section">
         <h3>🌸 Just One Day (하루만)</h3>
         <div class="description">
             收錄在 2014 年《Skool Luv Affair》中。描繪了渴望能擁有「僅僅一天」的平凡時間，和心愛的人手牽手約會的單純願望。
         </div>
         <div class="lyrics-placeholder">
-            [Verse 1: Rap Monster]
-            하루만 내게 시간이 있다면
-            如果我能擁有僅僅一天的時間...
+[Verse 1: Rap Monster]
+하루만 내게 시간이 있다면
+如果我能擁有僅僅一天的時間
         </div>
         <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
     </div>
 
+    <!-- ===== 2!3! ===== -->
     <div id="2-3" class="song-section">
         <h3>💜 2! 3! (둘! 셋!)</h3>
         <div class="description">
             BTS 隊史中最具淚點、最真摯的粉絲頌。和 ARMY 約定：「在倒數三聲後，把悲傷都忘掉，一起期待更多的好日子吧。」
         </div>
         <div class="lyrics-placeholder">
-            [Chorus: Jungkook, Jimin, V, Jin]
-            괜찮아 자 하나 둘 셋 하면 잊어
-            沒關係的，來，當我倒數一、二、三，就忘掉吧...
+[Chorus: Jungkook, Jimin, V, Jin]
+괜찮아 자 하나 둘 셋 하면 잊어
+沒關係的，來，當我倒數一、二、三，就忘掉吧
         </div>
         <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
     </div>
 
+    <!-- ===== NO MORE DREAM ===== -->
     <div id="no-more-dream" class="song-section">
         <h3>🖤 No More Dream</h3>
         <div class="description">
             出道曲。毫不避諱地直擊青少年盲從、沒有夢想的社會現狀，強烈呼籲年輕人：「不要活在別人的期待裡，去尋找自己真正的夢想吧！」
         </div>
         <div class="lyrics-placeholder">
-            [Verse 1: RM, Suga]
-            얌마 네 꿈은 뭐니?
-            小子，你的夢想是什麼？...
+[Verse 1: RM, Suga]
+얌마 네 꿈은 뭐니?
+小子，你的夢想是什麼？
         </div>
         <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
     </div>
 
+    <!-- ===== SWIM ===== -->
     <div id="swim" class="song-section">
         <h3>🌊 Swim</h3>
         <div class="description">
             收錄於 2020 年《BE》專輯。以「游泳」作為隱喻，描述在生命的低潮中奮力前行的姿態——即使筋疲力竭，也要繼續划水，不讓自己沉下去。
         </div>
-        <div class="lyrics-placeholder">
-[Verse 1: RM, Jimin]
-나 혼자 헤엄쳐 이 깊은 물속에서
-我獨自在這深水中游著
-숨이 차올라도 멈출 수가 없어
-即使喘不過氣，也無法停下來
-
-[Chorus]
-So I swim, swim, swim
-所以我游，游，游
-물이 나를 삼켜도
-就算水將我吞噬
-I swim, swim, swim
-我仍然游，游，游
-끝까지 헤엄쳐
-一路游到終點
-
+        <div class="lyrics-controls">
+            <button class="toggle-btn active" onclick="toggleTranslation('swim-lyrics', this)">💜 隱藏中文翻譯</button>
+        </div>
+        <div class="lyrics-interactive" id="swim-lyrics">
+            <div class="lyric-section-label">[Verse 1: RM, Jimin]</div>
+            <div class="lyric-line"><span class="lyric-original">나 혼자 헤엄쳐 이 깊은 물속에서</span><span class="lyric-translation">我獨自在這深水中游著</span></div>
+            <div class="lyric-line"><span class="lyric-original">숨이 차올라도 멈출 수가 없어</span><span class="lyric-translation">即使喘不過氣，也無法停下來</span></div>
+            <div class="lyric-spacer"></div>
+            <div class="lyric-section-label">[Chorus]</div>
+            <div class="lyric-line"><span class="lyric-original">So I swim, swim, swim</span><span class="lyric-translation">所以我游，游，游</span></div>
+            <div class="lyric-line"><span class="lyric-original">물이 나를 삼켜도</span><span class="lyric-translation">就算水將我吞噬</span></div>
+            <div class="lyric-line"><span class="lyric-original">I swim, swim, swim</span><span class="lyric-translation">我仍然游，游，游</span></div>
+            <div class="lyric-line"><span class="lyric-original">끝까지 헤엄쳐</span><span class="lyric-translation">一路游到終點</span></div>
         </div>
         <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
     </div>
 
 </div>
+
+<script>
+function toggleTranslation(sectionId, btn) {
+    const section = document.getElementById(sectionId);
+    const translations = section.querySelectorAll('.lyric-translation');
+    const isHidden = translations[0]?.classList.contains('hidden');
+    translations.forEach(el => el.classList.toggle('hidden', !isHidden));
+    btn.textContent = isHidden ? '💜 隱藏中文翻譯' : '🔍 顯示中文翻譯';
+    btn.classList.toggle('active', isHidden);
+}
+</script>
 
 </body>
 </html>
