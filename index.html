@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS 歌曲中文翻譯總覽 (BTS Lyrics Index)</title>
+    <style>
+        /* 基礎設定與阿米紫主題色 */
+        :root {
+            --bts-purple: #7b1fa2;
+            --bts-light-purple: #f3e8ff;
+            --bts-dark-purple: #4a148c;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+            scroll-behavior: smooth; /* 平滑滾動效果 */
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--bts-dark-purple);
+            text-align: center;
+            border-bottom: 2px solid var(--bts-light-purple);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* 索引選單樣式 */
+        .index-menu {
+            background: var(--bts-light-purple);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 50px;
+        }
+
+        .index-menu h2 {
+            margin-top: 0;
+            color: var(--bts-dark-purple);
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .index-menu ul {
+            list-style-type: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .index-menu li a {
+            text-decoration: none;
+            color: var(--bts-purple);
+            font-weight: bold;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .index-menu li a:hover {
+            color: white;
+            background-color: var(--bts-purple);
+            transform: translateY(-2px);
+        }
+
+        /* 歌曲區塊樣式 */
+        .song-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px dashed #e0e0e0;
+        }
+
+        .song-section h3 {
+            color: var(--bts-dark-purple);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .description {
+            background: #fafafa;
+            padding: 15px;
+            border-left: 4px solid var(--bts-purple);
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .lyrics-placeholder {
+            white-space: pre-line;
+            font-size: 1rem;
+            color: #444;
+            background: #fdfbfd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background-color: var(--bts-light-purple);
+            color: var(--bts-dark-purple);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .back-to-top:hover {
+            background-color: #e2cbf5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💜 BTS 防彈少年團 歌詞翻譯總覽</h1>
+
+    <div class="index-menu" id="top-index">
+        <h2>🎵 選擇歌曲 (Click to scroll)</h2>
+        <ul>
+            <li><a href="#butter">🧈 Butter</a></li>
+            <li><a href="#dynamite">🧨 Dynamite</a></li>
+            <li><a href="#just-one-day">🌸 Just One Day (하루만)</a></li>
+            <li><a href="#2-3">💜 2! 3! (둘! 셋!)</a></li>
+            <li><a href="#no-more-dream">🖤 No More Dream</a></li>
+            <li><a href="#no">🏫 N.O</a></li>
+            <li><a href="#tomorrow">⏳ Tomorrow</a></li>
+            <li><a href="#just-dance">🕺 Trivia 起 : Just Dance</a></li>
+            <li><a href="#seoul">🏙️ seoul (prod. HONNE)</a></li>
+            <li><a href="#epiphany">🔮 Epiphany</a></li>
+            <li><a href="#im-fine">🧭 I'm Fine</a></li>
+        </ul>
+    </div>
+
+    <div id="butter" class="song-section">
+        <h3>🧈 Butter</h3>
+        <div class="description">
+            BTS 防彈少年團隊史第二支英文單曲。這首歌走的是復古的迪斯可流行舞曲風（Disco-pop），節奏輕快、歌詞充滿了調情與自信的魅力，就像奶油一樣融化你的心。
+        </div>
+        <div class="lyrics-placeholder">
+            [Intro: Jungkook, V]
+            Smooth like butter, like a criminal undercover
+            順滑得就像奶油，如同暗中行動的罪犯...
+            (完整歌詞請參考上述對話)
+        </div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="dynamite" class="song-section">
+        <h3>🧨 Dynamite</h3>
+        <div class="description">
+            BTS 的第一支全英文單曲、也是在全球掀起復古迪斯可狂潮的神曲。這首歌輕快、充滿正能量，旨在為當時處於疫情低潮的世界帶來活力與希望。
+        </div>
+        <div class="lyrics-placeholder">
+            [Intro: Jungkook]
+            'Cause I, I, I'm in the stars tonight
+            因為今晚的我，正徜徉在星空之中...
+            (完整歌詞請參考上述對話)
+        </div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="just-one-day" class="song-section">
+        <h3>🌸 Just One Day (하루만)</h3>
+        <div class="description">
+            收錄在 2014 年《Skool Luv Affair》中。描繪了渴望能擁有「僅僅一天」的平凡時間，和心愛的人手牽手約會的單純願望。
+        </div>
+        <div class="lyrics-placeholder">
+            [Verse 1: Rap Monster]
+            하루만 내게 시간이 있다면
+            如果我能擁有僅僅一天的時間...
+            (完整歌詞請參考上述對話)
+        </div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="2-3" class="song-section">
+        <h3>💜 2! 3! (둘! 셋!)</h3>
+        <div class="description">
+            BTS 隊史中最具淚點、最真摯的粉絲頌。和 ARMY 約定：「在倒數三聲後，把悲傷都忘掉，一起期待更多的好日子吧。」
+        </div>
+        <div class="lyrics-placeholder">
+            [Chorus: Jungkook, Jimin, V, Jin]
+            괜찮아 자 하나 둘 셋 하면 잊어
+            沒關係的，來，當我倒數一、二、三，就忘掉吧...
+            (完整歌詞請參考上述對話)
+        </div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="no-more-dream" class="song-section">
+        <h3>🖤 No More Dream</h3>
+        <div class="description">
+            出道曲。毫不避諱地直擊青少年盲從、沒有夢想的社會現狀，強烈呼籲年輕人：「不要活在別人的期待裡，去尋找自己真正的夢想吧！」
+        </div>
+        <div class="lyrics-placeholder">
+            [Verse 1: RM, Suga]
+            얌마 네 꿈은 뭐니?
+            小子，你的夢想是什麼？...
+            (完整歌詞請參考上述對話)
+        </div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="no" class="song-section">
+        <h3>🏫 N.O</h3>
+        <div class="description">批判了將學生變成「讀書機器」的扭曲教育體制，並大聲呼喊：不要再對別人的控制說 YES，勇敢地說 N.O 吧！</div>
+        <div class="lyrics-placeholder">(完整歌詞請參考上述對話，可在此貼上)</div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="tomorrow" class="song-section">
+        <h3>⏳ Tomorrow</h3>
+        <div class="description">由 SUGA 參與製作。陪伴你直面黑暗，並溫柔地提醒你：「因為黎明前的夜最黑，所以千萬別在明天到來前放棄。」</div>
+        <div class="lyrics-placeholder">(完整歌詞請參考上述對話，可在此貼上)</div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="just-dance" class="song-section">
+        <h3>🕺 Trivia 起 : Just Dance</h3>
+        <div class="description">j-hope 獨唱神曲。充滿了復古放克與未來貝斯的律動，在節奏中感受心跳的浪漫與悸動。</div>
+        <div class="lyrics-placeholder">(完整歌詞請參考上述對話，可在此貼上)</div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="seoul" class="song-section">
+        <h3>🏙️ seoul (prod. HONNE)</h3>
+        <div class="description">RM 獨唱。利用 "Seoul" 與 "Soul" 的同音雙關，表達了一種「雖然討厭它，卻再也離不開它」的依戀。</div>
+        <div class="lyrics-placeholder">(完整歌詞請參考上述對話，可在此貼上)</div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="epiphany" class="song-section">
+        <h3>🔮 Epiphany</h3>
+        <div class="description">Jin 獨唱的自愛神曲。深刻領悟到：「在這個世界上，我真正應該去愛、去珍惜的人，其實是那個不完美卻真實的自己。」</div>
+        <div class="lyrics-placeholder">(完整歌詞請參考上述對話，可在此貼上)</div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+    <div id="im-fine" class="song-section">
+        <h3>🧭 I'm Fine</h3>
+        <div class="description">將《Save ME》音軌倒轉作為開頭，宣告著：「我已經足夠強大，現在拍拍灰塵，不靠任何人，我自己也很好。」</div>
+        <div class="lyrics-placeholder">(完整歌詞請參考上述對話，可在此貼上)</div>
+        <a href="#top-index" class="back-to-top">⬆ 回到目錄</a>
+    </div>
+
+</div>
+
+</body>
+</html>
